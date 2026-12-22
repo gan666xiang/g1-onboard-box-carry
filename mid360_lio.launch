@@ -1,0 +1,21 @@
+<launch>
+  <!-- Lightweight Mid-360 LiDAR + FAST-LIO2 (with loop closure) ONLY: no camera, no octomap, no rviz -->
+  <include file="$(find livox_ros_driver2)/launch_ROS1/msg_MID360.launch">
+    <arg name="xfer_format" value="1" />
+    <arg name="multi_topic" value="0" />
+    <arg name="data_src" value="0" />
+    <arg name="publish_freq" value="10.0" />
+    <arg name="output_type" value="0" />
+    <arg name="rviz_enable" value="false" />
+    <arg name="rosbag_enable" value="false" />
+    <arg name="lidar_bag" value="false" />
+    <arg name="imu_bag" value="false" />
+    <arg name="msg_frame_id" value="livox_frame" />
+  </include>
+
+  <rosparam command="load" file="$(find g1_moto_nav)/config/lio_mapping.yaml" />
+  <param name="/moto_nav/map_output_pcd" value="/tmp/g1_box_carry_lio/map.pcd" />
+  <param name="/moto_nav/ground_output_pcd" value="/tmp/g1_box_carry_lio/ground_map.pcd" />
+  <param name="/moto_nav/keyposes_output" value="/tmp/g1_box_carry_lio/key_poses.txt" />
+  <node pkg="g1_moto_nav" type="moto_map_builder" name="moto_map_builder" output="screen" />
+</launch>
